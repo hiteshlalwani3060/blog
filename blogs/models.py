@@ -14,7 +14,7 @@ class Category(models.Model):
         return self.category_name
 
 STATUS_CHOICE = (
-    ("Draft", "Draft"), ("Published ", "Published")
+    ("Draft", "Draft"), ("Published", "Published")
 )
 
 class Blog(models.Model):
