@@ -25,6 +25,9 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name="home"),
     path('category/', include('blogs.urls')),
-    path('<slug:slug>/', blogs_views.blogs, name="blogs_slug"),
+    path('blogs/<slug:slug>/', blogs_views.blogs, name="blogs_slug"),
     path('blogs/search/', blogs_views.search, name = 'search'),
+    path('register/', blogs_views.register, name= 'register'),
+    path('login/', blogs_views.login, name='login'),
+    path('logout', blogs_views.logout, name = 'logout')
 ] + static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)

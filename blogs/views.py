@@ -2,6 +2,9 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.http import HttpResponse
 from .models import Blog, Category
 from django.db.models import Q
+from blog_main.forms import RegistrationForm
+from django.contrib.auth.forms import AuthenticationForm
+from django.contrib import auth
 
 def posts_by_category(request, category_id):
     posts = Blog.objects.filter(category = category_id)
@@ -34,3 +37,52 @@ def search(request):
     context = {'search_ans': search_ans,
                'keyword': keyword}
     return render(request, 'search.html', context)
+ 
+
+def register(request):
+    if request.method == "POST":
+        form = RegistrationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('register')
+
+        else:
+            return HttpResponse(f'<h2> {form.errors} </h2>')
+    else:
+        form = RegistrationForm()
+
+    context = {
+        "form" : form
+    }
+    return render(request, 'register.html', context)
+
+
+def login(request):
+    if request.method == "POST":    
+        form = AuthenticationForm(request, request.POST)
+        if form.is_valid():
+            username = form.cleaned_data['username']
+            password = form.cleaned_data['password']
+
+            user = auth.authenticate(username= username, password= password)
+            if user is not None:
+                auth.login(request, user)
+
+            else:
+                return form.errors
+            
+            return redirect('home')
+
+        else:
+            print(form.errors)
+        
+    form  = AuthenticationForm()
+    context = {
+        'form': form
+    }
+    return render(request, 'login.html', context)
+
+
+def logout(request):
+    auth.logout(request)
+    return redirect('home')
