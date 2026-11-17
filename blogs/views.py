@@ -74,7 +74,7 @@ def login(request):
             return redirect('home')
 
         else:
-            print(form.errors)
+            return HttpResponse('<h4> The username or password is wrong </h4>')
         
     form  = AuthenticationForm()
     context = {
