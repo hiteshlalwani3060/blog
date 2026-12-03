@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+    <div class="row">
+    <!-- Left Side -->
+    {% include 'dashboard/sidebar.html' %}
+    <!-- right side -->
+    <div class="col-md-9" >
+        <h3>Edit post</h3>
+        <form action="{% url 'edit_post' post.id %}" method="POST" style="width: 500px;", enctype="multipart/form-data">
+          {% csrf_token %}  
+          {{ form | crispy }}
+          <button type="submit" class="btn btn-warning">Submit</button>
+        </form>
+        <br>
+    </div>
+  </div>
+</body>
+</html>
+</div>
+
+{% endblock %}
