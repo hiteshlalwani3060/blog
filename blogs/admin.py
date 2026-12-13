@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Blog
+from .models import Category, Blog, Comments
 
 class blog_admin(admin.ModelAdmin):
     prepopulated_fields = {'slug': ('title',)}
@@ -9,3 +9,4 @@ class blog_admin(admin.ModelAdmin):
 
 admin.site.register(Category)
 admin.site.register(Blog, blog_admin)
+admin.site.register(Comments)

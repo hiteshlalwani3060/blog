@@ -1,6 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from django.http import HttpResponse
-from .models import Blog, Category
+from django.http import HttpResponse, HttpResponseRedirect
+from .models import Blog, Category, Comments
 from django.db.models import Q
 from blog_main.forms import RegistrationForm
 from django.contrib.auth.forms import AuthenticationForm
@@ -25,8 +25,18 @@ def posts_by_category(request, category_id):
 
 def blogs(request, slug):
     single_blog  = get_object_or_404(Blog, slug = slug, status = "Published")
+    if request.method == "POST":
+        comment = Comments()
+        comment.user = request.user
+        comment.blog = single_blog
+        comment.comment = request.POST['comment']
+        comment.save()
+        return HttpResponseRedirect(request.path_info)
+    
+    comments = Comments.objects.filter(blog = single_blog)
     context = {
-        'single_blog' : single_blog
+        'single_blog' : single_blog,
+        'comments': comments
     }
     return render(request, 'blog.html', context)
 
