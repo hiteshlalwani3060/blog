@@ -84,7 +84,10 @@ def login(request):
             return redirect('home')
 
         else:
-            return HttpResponse('<h4> The username or password is wrong </h4>')
+            context = {
+                'form':form
+            }
+            return render(request, "login.html", context)
         
     form  = AuthenticationForm()
     context = {
